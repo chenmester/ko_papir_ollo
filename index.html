@@ -7,6 +7,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <form id="form">
+        <section>
+            <label for="nev">Név:</label>
+            <input type="text" id="nev" name="nev">
+        </section>
+        <section>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email"><br>
+        </section>
+        <p id="hibauzenet"></p>
+        <input type="button" value="Küldés" onclick="adat()">
+    </form>
     <div id="container">
         <h1>Kő - Papír - Olló</h1>
         <h2>Válassz!</h2>
@@ -24,6 +36,7 @@
         <p id="jatekos">0</p>
         <h3>Gép pontja</h3>
         <p id="gep">0</p>
+        <button onclick="ujrakezdes()">Újrakezdés</button>
     </div>
     <script src="app.js"></script>
 </body>

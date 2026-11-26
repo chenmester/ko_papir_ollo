@@ -1,7 +1,48 @@
 let jatekosPont = 0;
 let gepPont = 0;
  
- 
+
+function adat()
+{
+    const NevErtek = document.getElementById("nev").value
+    const EmailErtek = document.getElementById("email").value
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const regexNev = /^[a-zA-Z]+$/;
+    const HibaUzenet = document.getElementById("hibauzenet")
+
+    if(NevErtek.length < 8 || NevErtek.length > 20)
+    {
+        HibaUzenet.innerHTML = "A névnek 8-20 karakterből kell állnia!"
+        return
+    }
+    else if (!regexNev.test(NevErtek))
+    {
+        HibaUzenet.innerHTML = "A név csak betűkből állhat!"
+        return
+    }
+    else if (NevErtek == "" || EmailErtek == "")
+    {
+        HibaUzenet.innerHTML = "Kérem töltse ki az összes mezőt!"
+        return   
+    }
+    else if (!regex.test(EmailErtek))
+    {
+        HibaUzenet.innerHTML = "Kérem adjon meg egy érvényes email címet!"
+        return
+    }
+    jatekosNev = NevErtek
+    document.getElementById("form").style.display = "none"
+    document.getElementById("container").style.display = "block"
+}
+
+function ujrakezdes(){
+    jatekosPont = 0
+    gepPont = 0
+    document.getElementById("eredmeny").innerHTML = "Eredmény"
+    document.getElementById("jatekos").innerHTML = "0"
+    document.getElementById("gep").innerHTML = "0"
+}
+
 function Jatek(elem)
 {
     document.getElementById('ko').style.border = "white solid 0px"
@@ -27,13 +68,13 @@ let eredmeny ;
             eredmeny = "Gép nyert"
         }
         else
-            eredmeny = "Játékos nyert"
+            eredmeny = jatekosNev + " Nyert"
     }
     else if(elem == "papir")
     {
         if (gepValasztas =="ko")
         {
-            eredmeny = "Játékos nyert"
+            eredmeny = jatekosNev + " Nyert"
         }
         else if (gepValasztas == "papir")
         {
@@ -48,11 +89,11 @@ let eredmeny ;
         }
         else if (gepValasztas == "papir")
         {
-            eredmeny = "Játékos nyert"
+            eredmeny = jatekosNev + " Nyert"
         }
         else eredmeny = "Döntetlen"
      
-      if (eredmeny == "Játékos nyert")
+    if (eredmeny != "Gép nyert" && eredmeny != "Döntetlen")
       {
         jatekosPont++
         document.getElementById("jatekos").innerHTML = jatekosPont
