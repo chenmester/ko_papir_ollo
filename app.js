@@ -57,7 +57,7 @@ function Jatek(elem)
     let gepValasztas = valasztasok[rnd]
     const gepKep = document.getElementById("gepKep")
     gepKep.src = `./img/${gepValasztas}.png`
- 
+    
 let eredmeny ;
     if(jatekosPont == 10 || gepPont == 10){
         alert("A játék véget ért! Nyomja meg az újrakezdés gombot a játék újraindításához.")
