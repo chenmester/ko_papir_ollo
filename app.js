@@ -1,7 +1,7 @@
 let jatekosPont = 0;
 let gepPont = 0;
  
-
+ 
 function adat()
 {
     const NevErtek = document.getElementById("nev").value
@@ -9,7 +9,7 @@ function adat()
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const regexNev = /^[a-zA-Z]+$/;
     const HibaUzenet = document.getElementById("hibauzenet")
-
+ 
     if(NevErtek.length < 8 || NevErtek.length > 20)
     {
         HibaUzenet.innerHTML = "A névnek 8-20 karakterből kell állnia!"
@@ -23,7 +23,7 @@ function adat()
     else if (NevErtek == "" || EmailErtek == "")
     {
         HibaUzenet.innerHTML = "Kérem töltse ki az összes mezőt!"
-        return   
+        return  
     }
     else if (!regex.test(EmailErtek))
     {
@@ -34,15 +34,17 @@ function adat()
     document.getElementById("form").style.display = "none"
     document.getElementById("container").style.display = "block"
 }
-
+ 
 function ujrakezdes(){
     jatekosPont = 0
     gepPont = 0
     document.getElementById("eredmeny").innerHTML = "Eredmény"
     document.getElementById("jatekos").innerHTML = "0"
     document.getElementById("gep").innerHTML = "0"
+ 
+   
 }
-
+ 
 function Jatek(elem)
 {
     document.getElementById('ko').style.border = "white solid 0px"
@@ -57,6 +59,17 @@ function Jatek(elem)
     gepKep.src = `./img/${gepValasztas}.png`
  
 let eredmeny ;
+    if(jatekosPont == 10 || gepPont == 10){
+        alert("A játék véget ért! Nyomja meg az újrakezdés gombot a játék újraindításához.")
+        jazekosPont = 10
+        gepPont = 10
+        document.getElementById('ko').style.border = "white solid 0px"
+        document.getElementById('papir').style.border = "white solid 0px"
+        document.getElementById('ollo').style.border = "white solid 0px"
+        document.getElementById("gepKep").src = `./img/ko.png`
+        return
+    }
+ 
     if (elem == "ko")
     {
         if(gepValasztas == "ko")
@@ -83,6 +96,7 @@ let eredmeny ;
         else eredmeny = "Gép nyert"
     }
     else (elem =="ollo")
+ 
     if (gepValasztas =="ko")
         {
             eredmeny = "Gép nyert"
