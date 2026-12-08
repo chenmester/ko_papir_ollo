@@ -1,5 +1,6 @@
 let jatekosPont = 0;
 let gepPont = 0;
+
 let felhasznalo=[
         {
             nev : "superadmin",
@@ -7,39 +8,39 @@ let felhasznalo=[
             nyeresSzam : 0
         }
     ]
- 
-function adat()
-{
-    const NevErtek = document.getElementById("nev").value    
-    const EmailErtek = document.getElementById("email").value
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const regexNev = /^[a-zA-Z]+$/;
-    try{
-        if(NevErtek.length < 8 || NevErtek.length > 20)
-        {
-            throw "A névnek 8-20 karakterből kell állnia!"
-        }
-        else if(!regexNev.test(NevErtek))
-        {
-            throw "A név csak betűkből állhat!"
-        }
-        else if (NevErtek == "" || EmailErtek == "")
-        {
-            throw "Kérem töltse ki az összes mezőt!"  
-        }
-        else if (!regex.test(EmailErtek))
-        {
-            throw"Kérem adjon meg egy érvényes email címet!"
-        }
-    }
-    catch(hiba){
-        document.getElementById("hibauzenet").innerHTML = hiba
-        return
-    }
+const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const regexNev = /^[a-zA-Z]+$/;
 
-    jatekosNev = NevErtek
-    document.getElementById("form").style.display = "none"
-    document.getElementById("container").style.display = "block"
+function adat()
+{   
+    const EmailErtek = document.getElementById("email").value
+    const NevErtek = document.getElementById("nev").value
+        try{
+            if(NevErtek.length < 8 || NevErtek.length > 20)
+            {
+                throw "A névnek 8-20 karakterből kell állnia!"
+            }
+            else if(!regexNev.test(NevErtek))
+            {
+                throw "A név csak betűkből állhat!"
+            }
+            else if (NevErtek == "" || EmailErtek == "")
+            {
+                throw "Kérem töltse ki az összes mezőt!"  
+            }
+            else if (!regex.test(EmailErtek))
+            {
+                throw"Kérem adjon meg egy érvényes email címet!"
+            }
+        }
+        catch(hiba){
+            document.getElementById("hibauzenet").innerHTML = hiba
+            return
+        }
+
+        jatekosNev = NevErtek
+        document.getElementById("form").style.display = "none"
+        document.getElementById("container").style.display = "block"
 }
  
 function ujrakezdes(){
@@ -124,15 +125,38 @@ let eredmeny ;
     {gepPont++
         document.getElementById("gep").innerHTML = gepPont}
        
- 
     document.getElementById("eredmeny").innerHTML = "Eredmény: "  + eredmeny
- 
     console.log(`A gép választása: ${gepValasztas}, Játékos választása: ${elem}, Az eredmény: ${eredmeny} , Gép pontja: ${gepPont}, Játékos pontja: ${jatekosPont}`)
 }
 
 function regisztralas(){
-    const regNev = document.getElementById(nev);
-    const regEmail = document.getElementById(email)
 
-    
+    const regNev = document.getElementById("nev").value;
+    const regEmail = document.getElementById("email").value;
+    try{
+        if(regNev.length < 8 || regNev.length > 20){
+            throw "A névnek 8-20 karakterből kell állnia!"
+        }
+        else if(!regexNev.test(regNev))
+        {
+            throw "A név csak betűkből állhat!"
+        }
+        else if (regNev == "" || regEmail == "")
+        {
+            throw "Kérem töltse ki az összes mezőt!"  
+        }
+        else if (!regex.test(regEmail))
+        {
+            throw"Kérem adjon meg egy érvényes email címet!"
+        }
+    }
+    catch(hiba){
+        document.getElementById("hibauzenet").innerHTML = hiba
+        return
+    }
+    felhasznalo.push({
+        nev : regNev,
+        email :regEmail,
+        nyeresSzam : 0
+    })
 }
