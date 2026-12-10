@@ -15,33 +15,35 @@ function adat()
 {   
     const EmailErtek = document.getElementById("email").value
     const NevErtek = document.getElementById("nev").value
-        try{
-            if(NevErtek.length < 8 || NevErtek.length > 20)
-            {
-                throw "A névnek 8-20 karakterből kell állnia!"
-            }
-            else if(!regexNev.test(NevErtek))
-            {
-                throw "A név csak betűkből állhat!"
-            }
-            else if (NevErtek == "" || EmailErtek == "")
-            {
-                throw "Kérem töltse ki az összes mezőt!"  
-            }
-            else if (!regex.test(EmailErtek))
-            {
-                throw"Kérem adjon meg egy érvényes email címet!"
-            }
+    try{
+        if(NevErtek.length < 8 || NevErtek.length > 20)
+        {
+            throw "A névnek 8-20 karakterből kell állnia!"
         }
+        else if(!regexNev.test(NevErtek))
+        {
+            throw "A név csak betűkből állhat!"
+        }
+        else if (NevErtek == "" || EmailErtek == "")
+        {
+            throw "Kérem töltse ki az összes mezőt!"  
+        }
+        else if (!regex.test(EmailErtek))
+        {
+            throw"Kérem adjon meg egy érvényes email címet!"
+        }
+        else if(felhasznalo.some(felhasznalo => felhasznalo.nev === NevErtek && felhasznalo.email === EmailErtek)){
+            jatekosNev = NevErtek
+            document.getElementById("form").style.display = "none"
+            document.getElementById("container").style.display = "block"
+        }
+    }
         catch(hiba){
             document.getElementById("hibauzenet").innerHTML = hiba
             return
         }
-
-        jatekosNev = NevErtek
-        document.getElementById("form").style.display = "none"
-        document.getElementById("container").style.display = "block"
 }
+
  
 function ujrakezdes(){
     jatekosPont = 0
@@ -133,6 +135,7 @@ function regisztralas(){
 
     const regNev = document.getElementById("nev").value;
     const regEmail = document.getElementById("email").value;
+    
     try{
         if(regNev.length < 8 || regNev.length > 20){
             throw "A névnek 8-20 karakterből kell állnia!"
@@ -149,14 +152,27 @@ function regisztralas(){
         {
             throw"Kérem adjon meg egy érvényes email címet!"
         }
+        else{
+            if(felhasznalo.some(felhasznalo => felhasznalo.nev === regNev)){
+                throw"Felhasználó név már letezik"
+            }
+            else if(felhasznalo.some(felhasznalo => felhasznalo.email === regEmail)){
+                throw"Email már létezik"
+            }
+            else{
+                felhasznalo.push({
+                nev : regNev,
+                email :regEmail,
+                nyeresSzam : 0
+                })
+                throw"Sikeres regisztrálás"
+            } 
+        }
     }
     catch(hiba){
         document.getElementById("hibauzenet").innerHTML = hiba
         return
     }
-    felhasznalo.push({
-        nev : regNev,
-        email :regEmail,
-        nyeresSzam : 0
-    })
+    
+
 }
