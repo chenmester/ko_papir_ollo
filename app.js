@@ -51,6 +51,7 @@ function adat()
 function ujrakezdes(){
     jatekosPont = 0
     gepPont = 0
+    nyeresSzam = 0
     document.getElementById("eredmeny").innerHTML = "Eredmény"
     document.getElementById("jatekos").innerHTML = "0"
     document.getElementById("gep").innerHTML = "0"
@@ -122,11 +123,14 @@ let eredmeny ;
       {
         jatekosPont++
         document.getElementById("jatekos").innerHTML = jatekosPont
+        nyeresSzam++
       }
        
     else if (eredmeny == "Gép nyert")
-    {gepPont++
-        document.getElementById("gep").innerHTML = gepPont}
+    {   
+        gepPont++
+        document.getElementById("gep").innerHTML = gepPont
+    }
        
     document.getElementById("eredmeny").innerHTML = "Eredmény: "  + eredmeny
     console.log(`A gép választása: ${gepValasztas}, Játékos választása: ${elem}, Az eredmény: ${eredmeny} , Gép pontja: ${gepPont}, Játékos pontja: ${jatekosPont}`)
