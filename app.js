@@ -38,7 +38,7 @@ function adat()
             document.getElementById("container").style.display = "block"
         }
         else if(felhasznalo.some(felhasznalo => felhasznalo.nev !== NevErtek && felhasznalo.email !== EmailErtek)){
-            throw"Regisztrálj elöbb"
+            throw"Regisztrálj elöbb hogy betudj jelentkezni"
         }
     }
         catch(hiba){
@@ -54,8 +54,6 @@ function ujrakezdes(){
     document.getElementById("eredmeny").innerHTML = "Eredmény"
     document.getElementById("jatekos").innerHTML = "0"
     document.getElementById("gep").innerHTML = "0"
- 
-   
 }
  
 function Jatek(elem)
