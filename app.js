@@ -37,6 +37,9 @@ function adat()
             document.getElementById("form").style.display = "none"
             document.getElementById("container").style.display = "block"
         }
+        else if(felhasznalo.some(felhasznalo => felhasznalo.nev !== NevErtek && felhasznalo.email !== EmailErtek)){
+            throw"Regisztrálj elöbb"
+        }
     }
         catch(hiba){
             document.getElementById("hibauzenet").innerHTML = hiba
